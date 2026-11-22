@@ -3,6 +3,7 @@ let result = 60;
 let bt = 4;
 let runId = 0;
 let oscillators = [];
+let pauseTime = 30000;
 
 document.getElementById("result").value = result;
 document.getElementById("bt").innerText = bt;
@@ -107,7 +108,7 @@ document.getElementById('play').onclick = () => {
 
                     document.getElementById("j").innerText = j;
                     console.log('start cycle', j);
-                    },  result + 300000 * j));   //result *
+                    },  result + pauseTime * j));   //result *
 
                 for (let i = 1; i <= result; i++) {
 
