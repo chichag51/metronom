@@ -5,6 +5,8 @@ let runId = 0;
 let oscillators = [];
 let pauseTime = 30000;
 
+let stop = document.getElementById('stop');
+stop.hidden = true;
 document.getElementById("result").value = result;
 document.getElementById("bt").innerText = bt;
 document.getElementById("result").onchange = (event) => {
@@ -40,13 +42,36 @@ document.getElementById('bminus').addEventListener('click', () => {
 });
 
 document.getElementById('stop').onclick = () => {
+    let play = document.getElementById('play');
+    let stop = document.getElementById('stop');
+    // Прерываем текущий запуск
+    play.hidden=false;
+    stop.hidden=true;
+    runId++;
 
+    // Останавливаем все запланированные таймеры
+    timers.forEach(clearTimeout);
+    timers = [];
+
+    // Останавливаем все воспроизводимые звуки
+    oscillators.forEach(oscillator => {
+        try {
+            oscillator.stop();
+        } catch (e) {}
+    });
+    oscillators = [];
+
+    console.log('Выполнение остановлено');
 };
 
-document.getElementById('play').onclick = () => {
+document.getElementById('play').onclick = async () => {
     runId++;
     const currentRun = runId;
-
+    let play = document.getElementById('play');
+    let stop = document.getElementById('stop');
+    // Прерываем текущий запуск
+    play.hidden=true;
+    stop.hidden=false;
     // Останавливаем старые таймеры
     timers.forEach(clearTimeout);
     timers = [];
@@ -55,80 +80,38 @@ document.getElementById('play').onclick = () => {
     oscillators.forEach(oscillator => {
         try {
             oscillator.stop();
-        } catch (e) {}
+        } catch (e) {
+        }
     });
     oscillators = [];
- //   pause(10000);
-//     for (let j = 0; j < 10; j++) {
-//         for (let i = 1; i <= result; i++) {
-// //
-//             //       const delay = j * result * 990 + i * 990;
-//
-//             //      timers.push(setTimeout(() => {
-//
-//             //          if (currentRun !== runId) return;
-//
-//             if (i == 1 || i == 30 || i == 60) {
-//                 playSound(600, .01, 3);
-//             } else if (i % bt == 0) {
-//                 playSound(200, .01, 3);
-//             } else {
-//                 playSound(20, .01, 3);
-//             }
-//
-//             // let start = new Date();
-//             // let sm = start.getTime();
-//             // let fm = sm + 1000;
-//             // while (sm <= fm) {
-//             //     let start = new Date();
-//             //     sm = start.getTime();
-//             // }
-//             // pause(1000);
-//
-//         }
-//         // let start = new Date();
-//         // let sm = start.getTime();
-//         // let fm = sm + 300000;
-//         // while (sm <= fm) {
-//         //     let start = new Date();
-//         //     sm = start.getTime();
-//         // }
-//         // pause(300000);
-//
-//     }
- //       }, delay));
 
-            // alert('sm');
-            // Создаём все таймеры сразу
-            for (let j = 0; j < 10; j++) {
+    for (let j = 0; j < 10; j++) {
 
-                // Обновление номера цикла
-                timers.push(setTimeout(() => {
-                    if (currentRun !== runId) return;
+        if (currentRun !== runId) return;
 
-                    document.getElementById("j").innerText = j;
-                    console.log('start cycle', j);
-                    },  result + pauseTime * j));   //result *
+        document.getElementById("j").innerText = j;
+        console.log('start cycle', j);
 
-                for (let i = 1; i <= result; i++) {
+        for (let i = 0; i <= result; i++) {
 
-                    const delay = j * result * 990 + i * 990;
+            if (currentRun !== runId) return;
 
-                    timers.push(setTimeout(() => {
-
-                        if (currentRun !== runId) return;
-
-                        if (i == 1 || i == 30 || i == 60) {
-                            playSound(600,.01,3);
-                        } else if (i % bt == 0) {
-                            playSound(200,.01,3);
-                        } else {
-                            playSound(20, .01,3);
-                        }
-
-                    }, delay));
-                }
+            if ( i % 30 == 0) {
+                playSound(600, .01, 3);
+            } else if (i % bt == 0) {
+                playSound(200, .01, 3);
+            } else {
+                playSound(20, .01, 3);
             }
+            let innerTimer = await pause(1000);
+            timers.push(innerTimer);
+        }
+
+        let outerTimer = await pause(pauseTime);
+
+        timers.push(outerTimer);
+
+    }
 };
 
 function playSound(fr,dl,gr) {
@@ -156,11 +139,5 @@ function playSound(fr,dl,gr) {
 }
 
 function pause(t) {
-    let start= new Date();
-    let sm = start.getTime() ;
-    let fm = sm + (t || 10000);
-    while (sm <= fm) {
-        let start = new Date();
-        sm = start.getTime() ;
-    }
+ return new Promise((resolve) => setTimeout(resolve, t));
 }
