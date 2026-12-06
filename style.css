@@ -1,0 +1,98 @@
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 20px;
+    font-family: Arial, sans-serif;
+}
+
+/* Мобильная версия */
+@media screen and (max-width: 600px) {
+
+    body {
+        padding: 16px;
+        font-size: 22px;
+    }
+
+    div[align="center"] {
+        width: 100%;
+        max-width: 480px;
+        margin: 30px auto;
+        text-align: center;
+    }
+
+    /* Все надписи */
+    span {
+        font-size: 24px;
+        line-height: 1.5;
+    }
+
+    /* Кнопки */
+    button {
+        min-width: 64px;
+        min-height: 64px;
+        padding: 12px 20px;
+        margin: 8px 4px;
+
+        font-size: 28px;
+        font-weight: bold;
+
+        border-radius: 12px;
+        border: 1px solid #999;
+        cursor: pointer;
+
+        touch-action: manipulation;
+    }
+
+    /* Поле секунд */
+    #result {
+        width: 100px;
+        height: 64px;
+
+        font-size: 30px;
+        font-weight: bold;
+        text-align: center;
+
+        border-radius: 10px;
+        margin: 8px 4px;
+    }
+
+    /* Количество битов */
+    #bt {
+        display: inline-block;
+        min-width: 60px;
+        font-size: 32px;
+        font-weight: bold;
+        vertical-align: middle;
+    }
+
+    /* Текущий отсчёт */
+    #i {
+        display: block;
+        margin: 16px 0;
+        font-size: 48px;
+        font-weight: bold;
+    }
+
+    /* Номер цикла */
+    #j {
+        display: block;
+        margin-top: 20px;
+        font-size: 26px;
+    }
+
+    /* Старт и стоп */
+    #play,
+    #stop {
+        width: 90%;
+        min-height: 76px;
+        margin-top: 20px;
+
+        font-size: 30px;
+        font-weight: bold;
+        border-radius: 16px;
+    }
+}
