@@ -99,7 +99,7 @@ document.getElementById('play').onclick = async () => {
             if ( i % 30 == 0) {
                 playSound(600, .01, 3);
             } else if (i % bt == 0) {
-                playSound(200, .01, 3);
+                playSound(300, .01, 3);
             } else {
                 playSound(20, .01, 3);
             }
